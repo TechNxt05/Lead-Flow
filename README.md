@@ -127,9 +127,9 @@ All routes provide typed JSON envelopes and proper status codes.
 
 ## Screenshots
 
-![Landing page](./public/screenshots/image-ecf3dcdd-d464-4fba-8023-6b7205032055.png)
-![Lead timeline dialog](./public/screenshots/image-10eb9966-666a-44a7-8d34-5a496c56b73b.png)
-![Add lead dialog](./public/screenshots/image-42b89ef0-de9e-4618-8408-6a42de41a90f.png)
+![Landing page](./Page%201.png)
+![Lead timeline dialog](./Page%202.png)
+![Add lead dialog](./Page%203.png)
 
 ## Deployment
 
