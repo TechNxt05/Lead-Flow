@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  WON
+  LOST
+}
+
+model Lead {
+  id          String       @id @default(cuid())
+  name        String
+  company     String?
+  phone       String?
+  status      LeadStatus   @default(NEW)
+  followUpAt  DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  discussions Discussion[]
+}
+
+model Discussion {
+  id         String   @id @default(cuid())
+  note       String
+  createdAt  DateTime @default(now())
+  followUpAt DateTime?
+  leadId     String
+  lead       Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: leadflow-postgres
+    environment:
+      POSTGRES_DB: leadflow
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: leadflow-app
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/leadflow?schema=public
+    ports:
+      - "3000:3000"
+    command: sh -c "npm run db:generate && npm run db:migrate && npm run db:seed && npm run dev"
+
+volumes:
+  postgres_data:
